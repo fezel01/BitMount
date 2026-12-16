@@ -23,7 +23,7 @@ Requirements:
 - util-linux: Provides lsblk and findmnt.
 - Terminal emulator: Required when launching through a graphical file manager (Thunar, etc.).
 
-Step 1. Debian / Ubuntu
+### Step 1. Debian / Ubuntu
 
 Install the required packages:
 
@@ -38,7 +38,7 @@ Optional desktop notifications:
 
 sudo apt install libnotify-bin
 
-Step 2. Arch Linux / CachyOS
+### Step 2. Arch Linux / CachyOS
 
 Install the required packages:
 
@@ -53,7 +53,7 @@ Optional desktop notifications:
 
 sudo pacman -S libnotify
 
-Step 3. Verify Dependencies
+### Step 3. Verify Dependencies
 
 Check whether UDisks2 is available:
 
@@ -65,7 +65,7 @@ command -v udisksctl lsblk awk grep sed findmnt
 
 Make sure your desktop environment has a running PolicyKit authentication agent so you can authorize drive unlock and lock operations.
 
-Step 4. Run BitMount
+### Step 4. Run BitMount
 
 Double click the "BitMount-Linux-x86_64.appimage" to launch.
 
