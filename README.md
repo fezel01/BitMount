@@ -16,7 +16,7 @@ A portable Linux command-line utility for unlocking and mounting BitLocker drive
 
 Requirements:
 
-- Operating System: Linux (x86/64bit).
+- OS: Linux (x86/64bit).
 - UDisks2: Required for disk operations.
 - PolicyKit: Authentication agent required.
 - udisksctl: UDisks2 command-line utility.
