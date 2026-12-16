@@ -1,6 +1,6 @@
 # BitMount
 
-A portable Linux command-line utility for unlocking, mounting, unmounting, and locking BitLocker drives.
+A portable Linux command-line utility for unlocking and mounting BitLocker drives.
 
 ## Features
 
