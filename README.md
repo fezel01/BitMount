@@ -1,4 +1,4 @@
-# BitMount
+# BitMount - Mount BitLocker Drives in Linux
 
 A portable Linux command-line utility for unlocking and mounting BitLocker drives.
 
