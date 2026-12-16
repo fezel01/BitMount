@@ -71,7 +71,7 @@ Double click the "BitMount-Linux-x86_64.appimage" to launch.
 
 Important: Run BitMount as your normal desktop user. Do not launch it using sudo, because UDisks2 uses PolicyKit to authenticate disk operations.
 
-## Important: what the AppImage does and does not bundle
+## Note: what the AppImage does and does not bundle
 
 This AppImage packages BitMount itself. It does **not** bundle or replace the system storage/security services. The host Linux system must provide:
 
