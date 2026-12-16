@@ -17,11 +17,7 @@ A portable command-line utility for unlocking and mounting BitLocker drives/volu
 Requirements:
 
 - OS: Linux (x86/64bit).
-- UDisks2: Required for disk operations.
-- PolicyKit: Authentication agent required.
-- udisksctl: UDisks2 command-line utility.
-- util-linux: Provides lsblk and findmnt.
-- Terminal emulator: Required when launching through a graphical file manager (Thunar, etc.).
+- Terminal Emulator: Required when launching through a graphical file manager (Thunar, etc.).
 
 ### Step 1. Debian / Ubuntu
 
@@ -77,6 +73,8 @@ Mounting the BitLocker drive:
 3. Enter the root password for authentication to unlock the encrypted drive.
 4. Enter the root password again to mount the encrypted drive.
 3. Type "2" and hit enter to lock and unmount the BitLocker drive.
+
+Note: If BitMount doesn't launch when double-clicked, open its Properties → Permissions and enable "Allow executing file as program". Alternatively, run chmod +x BitMount.AppImage in a terminal.
 
 Important: Run BitMount as your normal desktop user. Do not launch it using sudo, because UDisks2 uses PolicyKit to authenticate disk operations.
 
