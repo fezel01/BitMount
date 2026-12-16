@@ -68,8 +68,9 @@ Make sure your desktop environment has a running PolicyKit authentication agent 
 ### Step 4. Run BitMount
 
 Double click the "BitMount-Linux-x86_64.appimage" to launch.
+
 Mounting the BitLocker drive:
-<img width="819" height="526" alt="Screenshot 2026-12-16 18 36 48" src="https://github.com/user-attachments/assets/a71e0804-ff93-4f19-88b7-adc532aaffe4" />
+
 1. Type "1" and hit enter to detect and mount the BitLocker drive.
 2. Enter the BitLocker passphrase.
 3. Enter the root password for authentication to unlock the encrypted drive.
