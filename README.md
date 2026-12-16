@@ -1,6 +1,6 @@
 # BitMount
 
-A portable Linux command-line utility for unlocking, mounting, unmounting, and locking BitLocker volumes through **UDisks2**.
+A portable Linux command-line utility for unlocking, mounting, unmounting, and locking BitLocker drives.
 
 ## Features
 
