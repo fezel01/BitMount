@@ -12,66 +12,74 @@ A portable Linux command-line utility for unlocking, mounting, unmounting, and l
 - Uses UDisks2 and PolicyKit for authentication.
 - Distributed as an AppImage.
 
+## Instructions
+
+Requirements:
+
+- Operating System: Linux (x86/64bit).
+- UDisks2: Required for disk operations.
+- PolicyKit: Authentication agent required.
+- udisksctl: UDisks2 command-line utility.
+- util-linux: Provides lsblk and findmnt.
+- Terminal emulator: Required when launching through a graphical file manager (Thunar, etc.).
+
+Step 1. Debian / Ubuntu
+
+Install the required packages:
+
+sudo apt update
+sudo apt install udisks2 util-linux polkitd
+
+For XFCE users who want the graphical launcher to open a terminal and the mounted drive in Thunar:
+
+sudo apt install xfce4-terminal thunar
+
+Optional desktop notifications:
+
+sudo apt install libnotify-bin
+
+Step 2. Arch Linux / CachyOS
+
+Install the required packages:
+
+sudo pacman -Syu
+sudo pacman -S udisks2 util-linux polkit
+
+For XFCE users:
+
+sudo pacman -S xfce4-terminal thunar
+
+Optional desktop notifications:
+
+sudo pacman -S libnotify
+
+Step 3. Verify Dependencies
+
+Check whether UDisks2 is available:
+
+udisksctl status
+
+Check the required system utilities:
+
+command -v udisksctl lsblk awk grep sed findmnt
+
+Make sure your desktop environment has a running PolicyKit authentication agent so you can authorize drive unlock and lock operations.
+
+Step 4. Run BitMount
+
+Double click the "BitMount-Linux-x86_64.appimage" to launch.
+
+Important: Run BitMount as your normal desktop user. Do not launch it using sudo, because UDisks2 uses PolicyKit to authenticate disk operations.
+
 ## Important: what the AppImage does and does not bundle
 
-This AppImage packages BitLocker Manager itself. It does **not** bundle or replace the system storage/security services. The host Linux system must provide:
+This AppImage packages BitMount itself. It does **not** bundle or replace the system storage/security services. The host Linux system must provide:
 
 - UDisks2 (`udisksctl`) and a running UDisks2 service
 - PolicyKit authentication agent
 - `lsblk` and `findmnt` (normally provided by util-linux)
-- `notify-send` (optional)
-- `thunar` (optional; used to open the mounted folder)
 
-The AppImage does not include `dislocker`; native UDisks2 BitLocker support is used. Your distribution must support unlocking BitLocker through UDisks2.
-
-## Run
-
-Make the downloaded file executable, then run it:
-
-```bash
-chmod +x BitLocker-Manager-x86_64.AppImage
-./BitLocker-Manager-x86_64.AppImage
-```
-
-The application opens a terminal menu. Choose Unlock or Lock. Authentication, when required, is handled by UDisks2/PolicyKit.
-
-You can also run the packaged scripts directly:
-
-```bash
-./BitLocker-Manager-x86_64.AppImage unlock
-./BitLocker-Manager-x86_64.AppImage lock
-```
-
-## Build locally (Debian 13 / x86_64)
-
-Install build prerequisites:
-
-```bash
-sudo apt update
-sudo apt install bash coreutils util-linux desktop-file-utils curl
-```
-
-Build:
-
-```bash
-chmod +x build.sh
-./build.sh
-```
-
-The script downloads the official AppImage `appimagetool` and creates `dist/BitLocker-Manager-x86_64.AppImage`.
-
-Official AppImage packaging documentation:
-- https://docs.appimage.org/packaging-guide/manual.html
-- https://github.com/AppImage/appimagetool
-
-## GitHub Actions release
-
-Push a version tag such as `v1.0.0`. GitHub Actions will build the x86_64 AppImage and attach it to a GitHub Release.
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+The AppImage does not include `dislocker`; native UDisks2 BitLocker support is used. Your Linux distribution must support unlocking BitLocker through UDisks2.
 
 ## Security notes
 
