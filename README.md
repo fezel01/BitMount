@@ -28,6 +28,7 @@ Requirements:
 Install the required packages:
 
 "sudo apt update"
+
 "sudo apt install udisks2 util-linux polkitd"
 
 For XFCE users who want the graphical launcher to open a terminal and the mounted drive in Thunar:
